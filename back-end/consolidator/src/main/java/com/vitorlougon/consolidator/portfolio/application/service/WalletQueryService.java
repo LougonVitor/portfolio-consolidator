@@ -1,11 +1,13 @@
 package com.vitorlougon.consolidator.portfolio.application.service;
 
-import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
-import com.vitorlougon.consolidator.portfolio.application.mapper.WalletApplicationMapper;
-import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
+import com.vitorlougon.consolidator.portfolio.application.mapper.WalletApplicationMapper;
+import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
+import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository;
 
 @Service
 public class WalletQueryService {
@@ -17,5 +19,13 @@ public class WalletQueryService {
 
     public List<WalletApplicationResponse> listAll() {
         return walletRepository.listAll().stream().map(WalletApplicationMapper::toResponse).toList();
+    }
+
+    public WalletApplicationResponse findById(Long id) {
+        Wallet wallet = this.walletRepository.findById(id).orElseThrow(
+            () -> new RuntimeException("test")
+        );
+
+        return WalletApplicationResponse.from(wallet);
     }
 }

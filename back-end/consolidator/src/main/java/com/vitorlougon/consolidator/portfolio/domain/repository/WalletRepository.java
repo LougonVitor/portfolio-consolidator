@@ -1,9 +1,11 @@
 package com.vitorlougon.consolidator.portfolio.domain.repository;
 
-import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
-
 import java.util.List;
+import java.util.Optional;
+
+import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 
 public interface WalletRepository {
     List<Wallet> listAll();
+    Optional<Wallet> findById(Long id);
 }

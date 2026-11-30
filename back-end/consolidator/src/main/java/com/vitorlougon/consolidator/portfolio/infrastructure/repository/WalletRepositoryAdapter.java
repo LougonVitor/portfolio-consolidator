@@ -1,11 +1,13 @@
 package com.vitorlougon.consolidator.portfolio.infrastructure.repository;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Repository;
+
 import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository;
 import com.vitorlougon.consolidator.portfolio.infrastructure.mapper.WalletInfraMapper;
-import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 public class WalletRepositoryAdapter implements WalletRepository {
@@ -18,5 +20,12 @@ public class WalletRepositoryAdapter implements WalletRepository {
     @Override
     public List<Wallet> listAll() {
         return walletJpaRepository.findAll().stream().map(WalletInfraMapper::toDomain).toList();
+    }
+
+    @Override 
+    public Optional<Wallet> findById(Long id) {
+        Optional<Wallet> wallet = this.walletJpaRepository.findById(id).map(WalletInfraMapper::toDomain);
+
+        return wallet;
     }
 }
