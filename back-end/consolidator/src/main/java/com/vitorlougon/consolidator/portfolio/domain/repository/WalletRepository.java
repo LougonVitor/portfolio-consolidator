@@ -8,4 +8,5 @@ import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 public interface WalletRepository {
     List<Wallet> listAll();
     Optional<Wallet> findById(Long id);
+    Optional<Wallet> create(Wallet wallet);
 }

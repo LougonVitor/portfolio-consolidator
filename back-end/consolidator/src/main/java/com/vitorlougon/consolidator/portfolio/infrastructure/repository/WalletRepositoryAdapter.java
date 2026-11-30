@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository;
+import com.vitorlougon.consolidator.portfolio.infrastructure.entity.WalletEntity;
 import com.vitorlougon.consolidator.portfolio.infrastructure.mapper.WalletInfraMapper;
 
 @Repository
@@ -27,5 +28,12 @@ public class WalletRepositoryAdapter implements WalletRepository {
         Optional<Wallet> wallet = this.walletJpaRepository.findById(id).map(WalletInfraMapper::toDomain);
 
         return wallet;
+    }
+
+    @Override
+    public Optional<Wallet> create(Wallet wallet) {
+        WalletEntity entity = this.walletJpaRepository.save(WalletInfraMapper.toEntity(wallet));
+
+        return Optional.ofNullable(WalletInfraMapper.toDomain(entity));
     }
 }

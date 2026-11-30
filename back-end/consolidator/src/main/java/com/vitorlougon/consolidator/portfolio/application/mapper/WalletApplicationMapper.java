@@ -1,6 +1,7 @@
 package com.vitorlougon.consolidator.portfolio.application.mapper;
 
 import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
+import com.vitorlougon.consolidator.portfolio.application.dto.WalletCommand;
 import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 
 public class WalletApplicationMapper {
@@ -8,6 +9,13 @@ public class WalletApplicationMapper {
         return new WalletApplicationResponse(
                 wallet.getBank(),
                 wallet.getName()
+        );
+    }
+
+    public static Wallet toDomain(WalletCommand command) {
+        return new Wallet(
+            command.bank(),
+            command.name()
         );
     }
 }

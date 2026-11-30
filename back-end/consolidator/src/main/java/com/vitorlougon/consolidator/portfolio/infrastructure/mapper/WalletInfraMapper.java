@@ -19,4 +19,12 @@ public class WalletInfraMapper {
 
         return wallet;
     }
+
+    public static WalletEntity toEntity(Wallet wallet) {
+        return new WalletEntity(
+                wallet.getId(),
+                wallet.getBank(),
+                wallet.getName()
+        );
+    }
 }
