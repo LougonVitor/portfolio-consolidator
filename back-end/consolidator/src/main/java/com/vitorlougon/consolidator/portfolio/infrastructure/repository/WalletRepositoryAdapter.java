@@ -20,7 +20,7 @@ public class WalletRepositoryAdapter implements WalletRepository {
 
     @Override
     public List<Wallet> listAll() {
-        return walletJpaRepository.findAll().stream().map(WalletInfraMapper::toDomain).toList();
+        return this.walletJpaRepository.findAll().stream().map(WalletInfraMapper::toDomain).toList();
     }
 
     @Override 
@@ -35,5 +35,15 @@ public class WalletRepositoryAdapter implements WalletRepository {
         WalletEntity entity = this.walletJpaRepository.save(WalletInfraMapper.toEntity(wallet));
 
         return Optional.ofNullable(WalletInfraMapper.toDomain(entity));
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.walletJpaRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return this.walletJpaRepository.existsById(id);
     }
 }

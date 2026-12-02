@@ -11,8 +11,14 @@ import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository
 public class WalletCommandService {
     private final WalletRepository walletRepository;
 
-    public WalletCommandService(WalletRepository repository) {
+    public WalletCommandService(WalletRepository repository, WalletQueryService queryService) {
         this.walletRepository = repository;
+    }
+
+    private WalletApplicationResponse getWalletOrThrow(Long id) {
+        return WalletApplicationResponse.from(this.walletRepository.findById(id).orElseThrow(
+            () -> new RuntimeException("Wallet not found")
+        ));
     }
 
     public WalletApplicationResponse create(WalletCommand command) {
@@ -23,5 +29,13 @@ public class WalletCommandService {
                 )
         );
         return response;
+    }
+
+    public void delete(Long id) {
+        if(!this.walletRepository.existsById(id)) {
+            throw new RuntimeException("Wallet does not exist!");
+        }
+
+        this.walletRepository.delete(id);
     }
 }

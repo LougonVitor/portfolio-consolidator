@@ -9,4 +9,6 @@ public interface WalletRepository {
     List<Wallet> listAll();
     Optional<Wallet> findById(Long id);
     Optional<Wallet> create(Wallet wallet);
+    void delete(Long id);
+    boolean existsById(Long id);
 }

@@ -3,6 +3,7 @@ package com.vitorlougon.consolidator.portfolio.api.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -47,5 +48,10 @@ public class WalletController {
         WalletApplicationResponse resposne = this.walletCommandService.create(WalletApiMapper.toCommand(request));
         
         return ResponseEntity.ok(WalletApiMapper.toResponse(resposne));
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        this.walletCommandService.delete(id);
     }
 }
