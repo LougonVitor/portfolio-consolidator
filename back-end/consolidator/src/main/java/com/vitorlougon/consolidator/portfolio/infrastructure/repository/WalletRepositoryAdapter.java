@@ -38,6 +38,13 @@ public class WalletRepositoryAdapter implements WalletRepository {
     }
 
     @Override
+    public Optional<Wallet> update(Wallet wallet) {
+        WalletEntity response = this.walletJpaRepository.save(WalletInfraMapper.toEntity(wallet));
+
+        return Optional.ofNullable(WalletInfraMapper.toDomain(response));
+    }
+
+    @Override
     public void delete(Long id) {
         this.walletJpaRepository.deleteById(id);
     }

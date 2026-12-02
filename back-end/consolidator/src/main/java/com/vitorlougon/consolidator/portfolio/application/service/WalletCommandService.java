@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
 import com.vitorlougon.consolidator.portfolio.application.dto.WalletCommand;
 import com.vitorlougon.consolidator.portfolio.application.mapper.WalletApplicationMapper;
+import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 import com.vitorlougon.consolidator.portfolio.domain.repository.WalletRepository;
 
 @Service 
@@ -15,10 +16,10 @@ public class WalletCommandService {
         this.walletRepository = repository;
     }
 
-    private WalletApplicationResponse getWalletOrThrow(Long id) {
-        return WalletApplicationResponse.from(this.walletRepository.findById(id).orElseThrow(
+    private Wallet getWalletOrThrow(Long id) {
+        return this.walletRepository.findById(id).orElseThrow(
             () -> new RuntimeException("Wallet not found")
-        ));
+        );
     }
 
     public WalletApplicationResponse create(WalletCommand command) {
@@ -29,6 +30,16 @@ public class WalletCommandService {
                 )
         );
         return response;
+    }
+
+    public WalletApplicationResponse update(WalletCommand command, Long id) {
+        Wallet wallet = this.getWalletOrThrow(id);
+
+        wallet.updateAllData(WalletApplicationMapper.toDomain(command));
+
+        this.walletRepository.update(wallet);
+
+        return WalletApplicationResponse.from(wallet);
     }
 
     public void delete(Long id) {

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -48,6 +49,13 @@ public class WalletController {
         WalletApplicationResponse resposne = this.walletCommandService.create(WalletApiMapper.toCommand(request));
         
         return ResponseEntity.ok(WalletApiMapper.toResponse(resposne));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<WalletResponse> update(@RequestBody WalletRequest request, @PathVariable Long id) {
+        WalletApplicationResponse response = this.walletCommandService.update(WalletApiMapper.toCommand(request), id);
+        
+        return ResponseEntity.ok(WalletApiMapper.toResponse(response));
     }
 
     @DeleteMapping("/{id}")

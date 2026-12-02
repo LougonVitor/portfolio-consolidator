@@ -19,6 +19,12 @@ public class Wallet {
         this.name = name;
     }
 
+    public void updateAllData(Wallet newWallet) {
+        this.setBank(newWallet.getBank());
+        this.setName(newWallet.getName());
+        this.setHoldings(newWallet.getHoldings());
+    }
+
     public Long getId() {
         return id;
     }
