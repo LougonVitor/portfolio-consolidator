@@ -8,6 +8,7 @@ import com.vitorlougon.consolidator.portfolio.application.dto.WalletCommand;
 public class WalletApiMapper {
     public static WalletResponse toResponse(WalletApplicationResponse applicationResponse) {
         return new WalletResponse(
+                applicationResponse.id(),
                 applicationResponse.bank(),
                 applicationResponse.name()
         );

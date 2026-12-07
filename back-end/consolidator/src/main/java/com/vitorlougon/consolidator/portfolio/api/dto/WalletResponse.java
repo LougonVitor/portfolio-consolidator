@@ -1,3 +1,3 @@
 package com.vitorlougon.consolidator.portfolio.api.dto;
 
-public record WalletResponse( String bank, String name ) {}
+public record WalletResponse( Long id, String bank, String name ) {}

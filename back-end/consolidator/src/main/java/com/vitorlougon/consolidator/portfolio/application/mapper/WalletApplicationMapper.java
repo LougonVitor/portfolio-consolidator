@@ -7,6 +7,7 @@ import com.vitorlougon.consolidator.portfolio.domain.model.Wallet;
 public class WalletApplicationMapper {
     public static WalletApplicationResponse toResponse(Wallet wallet) {
         return new WalletApplicationResponse(
+                wallet.getId(),
                 wallet.getBank(),
                 wallet.getName()
         );
