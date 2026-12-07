@@ -3,8 +3,11 @@ import WalletCard from "../../components/WalletCard";
 import WalletForm from "../../components/WalletForm"
 import type { Wallet } from "../../types/Wallet";
 import { Bank } from "../../constants/Bank";
+import { useWallets } from "../../hooks/useQuery";
 
 function WalletPage() {
+	const { data, isLoading } = useWallets();
+
 	const [wallets, setWallets] = useState<Wallet[]>([
 		{ id: 1, bank: Bank.Inter, name: 'Exchange program', holdings: [{id: 1, assetName: 'test', amount: 1200}]}
 		, { id: 2, bank: Bank.Itau, name: 'Long term', holdings: [{id: 2, assetName: 'test', amount: 1200}]}
@@ -26,13 +29,14 @@ function WalletPage() {
 		<br />
 
 		<h1>Portfolios</h1>
-		{wallets.map(wallet => (
-			<WalletCard
+		{data?.map((wallet) => (
+	 		<WalletCard
 				key={wallet.id}
 				wallet={wallet}
 				onUpdate={(updatedWallet) => onUpdateWallet(updatedWallet)}
 			/>
 		))}
+
 		
 	</div>
 	)

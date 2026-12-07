@@ -63,7 +63,7 @@ export default function WalletCard({ wallet, onUpdate }: WalletCardProps) {
                 </tr>
             </thead>
             <tbody>
-                {wallet.holdings.map(holding => (
+                {wallet.holdings?.map(holding => (
                     <tr>
                         <td>{holding.assetName}</td>
                         <td>
