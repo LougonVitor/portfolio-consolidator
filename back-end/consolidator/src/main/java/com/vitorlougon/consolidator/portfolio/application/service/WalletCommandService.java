@@ -1,5 +1,6 @@
 package com.vitorlougon.consolidator.portfolio.application.service;
 
+import com.vitorlougon.consolidator.portfolio.domain.exception.WalletNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
@@ -18,7 +19,7 @@ public class WalletCommandService {
 
     private Wallet getWalletOrThrow(Long id) {
         return this.walletRepository.findById(id).orElseThrow(
-            () -> new RuntimeException("Wallet not found")
+            () -> new WalletNotFoundException(id)
         );
     }
 
@@ -44,7 +45,7 @@ public class WalletCommandService {
 
     public void delete(Long id) {
         if(!this.walletRepository.existsById(id)) {
-            throw new RuntimeException("Wallet does not exist!");
+            throw new WalletNotFoundException(id);
         }
 
         this.walletRepository.delete(id);

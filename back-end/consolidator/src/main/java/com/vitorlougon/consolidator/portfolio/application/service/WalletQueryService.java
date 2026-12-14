@@ -2,6 +2,7 @@ package com.vitorlougon.consolidator.portfolio.application.service;
 
 import java.util.List;
 
+import com.vitorlougon.consolidator.portfolio.domain.exception.WalletNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.vitorlougon.consolidator.portfolio.application.dto.WalletApplicationResponse;
@@ -23,7 +24,7 @@ public class WalletQueryService {
 
     public WalletApplicationResponse findById(Long id) {
         Wallet wallet = this.walletRepository.findById(id).orElseThrow(
-            () -> new RuntimeException("test")
+            () -> new WalletNotFoundException(id)
         );
 
         return WalletApplicationResponse.from(wallet);
